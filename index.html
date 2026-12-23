@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Test your typing speed, accuracy, and consistency with TypeSprint." />
+  <title>TypeSprint — Typing Speed Test</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="page-shell">
+    <header class="site-header">
+      <a class="brand" href="#" aria-label="TypeSprint home"><span class="brand-icon">⌨</span> Type<span>Sprint</span></a>
+      <button id="themeToggle" class="icon-button" type="button" aria-label="Toggle color theme" title="Toggle theme">☀</button>
+    </header>
+
+    <main class="main-content">
+      <div class="hero"><div class="eyebrow">TYPING PRACTICE, MADE SIMPLE</div><h1>How fast can <em>you</em> type?</h1><p>Build speed. Improve accuracy. Beat your personal best.</p></div>
+
+      <section class="test-panel" aria-label="Typing test">
+        <div class="toolbar">
+          <div class="mode-buttons" role="group" aria-label="Test duration">
+            <span class="toolbar-label">TIME</span>
+            <button class="time-option" type="button" data-seconds="15">15s</button>
+            <button class="time-option selected" type="button" data-seconds="30">30s</button>
+            <button class="time-option" type="button" data-seconds="60">60s</button>
+            <button class="time-option" type="button" data-seconds="120">120s</button>
+          </div>
+          <button id="resetBtn" class="reset-button" type="button"><span aria-hidden="true">↻</span> Restart</button>
+        </div>
+
+        <div class="stats-grid" aria-live="off">
+          <div class="stat"><span class="stat-label">TIME LEFT</span><strong id="timeDisplay">30<span class="unit">s</span></strong></div>
+          <div class="stat"><span class="stat-label">SPEED</span><strong id="wpmDisplay">0 <span class="unit">WPM</span></strong></div>
+          <div class="stat"><span class="stat-label">ACCURACY</span><strong id="accuracyDisplay">100<span class="unit">%</span></strong></div>
+          <div class="stat"><span class="stat-label">ERRORS</span><strong id="errorsDisplay">0</strong></div>
+        </div>
+
+        <div id="typingWords" class="typing-words" aria-hidden="true"></div>
+        <label for="typingInput" class="input-label">TYPE THE WORDS ABOVE</label>
+        <textarea id="typingInput" rows="2" spellcheck="false" autocomplete="off" autocapitalize="off" autocorrect="off" placeholder="Click here and start typing to begin the test..." aria-label="Type the displayed text here"></textarea>
+        <div class="typing-footer"><span><span class="status-dot"></span> <span id="testStatus">Ready when you are</span></span><span>Alt + R to restart</span></div>
+      </section>
+
+      <section id="resultPanel" class="result-panel hidden" aria-label="Test results" aria-live="polite">
+        <div class="result-heading"><div><span class="eyebrow">TEST COMPLETED</span><h2>Nice work!</h2></div><span class="result-symbol" aria-hidden="true">★</span></div>
+        <div class="result-grid"><div><span>Typing speed</span><strong id="resultWpm">0</strong><small>WPM</small></div><div><span>Accuracy</span><strong id="resultAccuracy">100%</strong></div><div><span>Correct characters</span><strong id="resultCorrect">0</strong></div><div><span>Errors</span><strong id="resultErrors">0</strong></div></div>
+        <p id="resultMessage"></p>
+        <button id="tryAgainBtn" class="primary-button" type="button">Try again ↗</button>
+      </section>
+
+      <section class="bottom-grid" aria-label="More information">
+        <article class="info-card"><div class="card-symbol">🏆</div><h2>Personal best</h2><strong id="bestWpm">— <span>WPM</span></strong><p id="bestCaption">Complete a test to set your record.</p><button id="clearBestBtn" class="text-button" type="button">Clear record</button></article>
+        <article class="info-card"><div class="card-symbol">💡</div><h2>Quick tips</h2><p>Focus on accuracy before speed. Keep your eyes on the words, use all your fingers, and practice consistently.</p><p class="muted">WPM uses the standard 5 characters per word.</p></article>
+      </section>
+    </main>
+    <footer>TypeSprint · Practice makes progress · Built with HTML, CSS & JavaScript</footer>
+  </div>
+</body>
+</html>
